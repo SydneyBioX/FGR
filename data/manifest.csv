@@ -1,0 +1,8 @@
+"file","bytes","md5","used_for"
+"data/Discovery Cohort 7000 plex.anmlSMP_Data with Maternal Characteristics.xlsx",24809712,"cd98f0dd9bf6289519843a422920b18d","Discovery cohorts 1 and 2: SomaScan data and labels"
+"data/cambridge/JK-SS-2476148_v4.1_EDTAPlasma.hybNorm.medNormInt.plateScale.calibrate.anmlQC.qcCheck.anmlSMP_20%_POPS.xlsx",6572568,"8c6aa4140720b64a7e9b8cb20f8090b0","Cambridge 20% interim release (sensitivity analysis)"
+"data/cambridge/SS-2476148_v4.1_EDTAPlasma.hybNorm.medNormInt.plateScale.calibrate.anmlQC.qcCheck.anmlSMP.adat",17082785,"a448b3f4b754e5a5af3062e549b570a6","Cambridge full release: SomaScan data (validation cohort)"
+"data/cambridge/100% Maternal Characteristics_POPS_SS2476148.xlsx",37608,"ed65208b342d4159c5371b7d111a780d","Cambridge labels (FGR / control)"
+"data/target_map.csv",194102,"98f389aed92bd45102891c97c786a50f","SomaScan SeqId to protein name"
+"data/singles/Single molecule data.xlsx",67757,"455b8d42278b7ee19fbfdbe77ac8cde4","Single-protein values, Discovery and Cambridge (Table 1, Fig. 2)"
+"data/singles/Ratio molecule data.xlsx",60014,"f77fa8d6b99c723a051fba84d88c345b","Two-protein ratio values, Discovery and Cambridge (Table 2, Fig. 3)"

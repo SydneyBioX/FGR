@@ -1,0 +1,13 @@
+# Participant-level data and everything derived from it stay out of git.
+data/*
+!data/README.md
+!data/manifest.csv
+output/
+
+# R and OS files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+.DS_Store
