@@ -11,6 +11,7 @@
 #    analysis/04_paper_figures.R  Figs 1-5, Extended Data Figs 1-5, DeLong tests -> output/figures/
 #    analysis/05_tables_xlsx.R    Tables 1-4 as a formatted workbook -> output/tables/Tables_1-4.xlsx
 #    analysis/06_panel_selection.R long-list selection, compared with R/panels.R (optional)
+#    analysis/07_short_lists.R    short lists derived from the MOO output, compared with R/panels.R
 # 4. if output/ already held results, compare the new tables with them
 # Each step runs in a fresh R session.
 
@@ -50,6 +51,7 @@ run("analysis/02_paper_tables.R",   "Tables 1-4")
 run("analysis/03_sap_validation.R", "SAP frozen-model validation")
 run("analysis/04_paper_figures.R",  "figures and DeLong tests", fig_args)
 run("analysis/05_tables_xlsx.R",    "Tables 1-4 workbook")
+run("analysis/07_short_lists.R",    "short lists from the MOO output (compared with R/panels.R)")
 if ("--selection" %in% commandArgs(trailingOnly = TRUE))
   run("analysis/06_panel_selection.R", "long-list selection (compared with R/panels.R)")
 

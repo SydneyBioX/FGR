@@ -19,8 +19,8 @@
 #                 50 fits were not recorded; with seeds 101-150 (the default of the
 #                 original script) all 20 pairs of the paper's Long list 2 are selected,
 #                 together with any further pairs reported below.
-# The four-protein short lists were selected by multi-objective optimisation and are not
-# rerun here.
+# The four-protein short lists were selected by multi-objective optimisation; see
+# analysis/07_short_lists.R.
 #
 # Needs the CPOP package (github.com/SydneyBioX/CPOP) and the objects from step 1.
 # Takes about 10 minutes with 12 cores. Output: output/selection/

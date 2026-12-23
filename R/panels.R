@@ -13,7 +13,9 @@ panel_short_frequency   <- c(ODO2 = "23699-61", `Alcadein-beta` = "6291-55",
 panel_short_literature  <- c(`Ferritin light chain` = "15324-58", SOD = "2794-60",
                              `SVEP1:EGF-like domains 4-6` = "11178-21", NET4 = "3327-27")
 # Short list 1: highest inclusion frequency; Short list 2: biological relevance;
-# Short list 3: top four proteins by mean MOO sensitivity
+# Short list 3: top four proteins by mean MOO sensitivity. Lists 1 and 3 are derived from
+# moo/moo_output.csv in analysis/07_short_lists.R. For IL-22BP the MOO selected aptamer
+# 9456-34; Short list 3 uses 5087-5 (see above).
 panel_short_sensitivity <- c(`IL-22BP` = "5087-5", NET4 = "3327-27", Epo = "5813-58", LIRB4 = "6453-70")
 # Short Model 3 as written in the SAP (the single best MOO four-protein panel); differs
 # from Short list 3 evaluated in the paper. Used only in the deviation analysis

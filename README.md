@@ -11,7 +11,8 @@ restriction (FGR) is defined as birthweight below the 3rd centile.
 This repository reproduces every table, figure and statistical test in the manuscript from
 the raw SomaScan exports. The models in Tables 3-4 and Figs 4-5 were selected beforehand
 (CPOP and multi-objective optimisation, see Methods) and are included as frozen definitions
-in [`R/panels.R`](R/panels.R); step 6 reruns the selection of the two long lists.
+in [`R/panels.R`](R/panels.R); step 6 reruns the selection of the two long lists and step 7
+derives the short lists from the optimisation output in [`moo/`](moo).
 
 ## Data
 
@@ -28,7 +29,7 @@ From the repository root, with the input files in `data/`:
 Rscript run_all.R
 ```
 
-This checks the inputs, runs steps 1-5 in fresh R sessions and writes everything to
+This checks the inputs, runs steps 1-5 and 7 in fresh R sessions and writes everything to
 `output/` (git-ignored). It takes about 3 minutes. `Rscript run_all.R --selection` also
 runs step 6 (about 10 more minutes; needs the CPOP package). Steps can also be run on
 their own, after step 1:
@@ -41,6 +42,7 @@ their own, after step 1:
 | 4 | [`analysis/04_paper_figures.R`](analysis/04_paper_figures.R) | Figs 1-5, Extended Data Figs 1-5 and the DeLong tests (`output/figures/`, with the plotted values in `output/figures/source_data/`) |
 | 5 | [`analysis/05_tables_xlsx.R`](analysis/05_tables_xlsx.R) | Tables 1-4 as a formatted workbook (`output/tables/Tables_1-4.xlsx`) |
 | 6 | [`analysis/06_panel_selection.R`](analysis/06_panel_selection.R) | Reruns the selection of Long lists 1 and 2 and compares it with `R/panels.R` (`output/selection/`) |
+| 7 | [`analysis/07_short_lists.R`](analysis/07_short_lists.R) | Derives Short lists 1 and 3 from the MOO output (`moo/moo_output.csv`) and compares them with `R/panels.R` (`output/selection/short_lists.txt`); needs no participant data |
 
 `Rscript analysis/04_paper_figures.R fig1 fig3` draws selected figures only.
 
@@ -68,9 +70,11 @@ Shared code is in [`R/`](R):
   Long list 1 exactly (35 pairs, same coefficients). For Long list 2 (pairs selected in at
   least 48 of 50 CPOP fits) the seeds of the original fits were not recorded; with seeds
   101-150 all 20 of its pairs are selected (`output/selection/summary.txt`). The
-  four-protein short lists were selected by multi-objective optimisation on cohorts 1
-  and 2 (not included here); the 51 interim samples were also used when comparing
-  candidate short lists.
+  four-protein short lists come from multi-objective optimisation (MOO) on cohorts 1 and 2.
+  The panels it returned are in `moo/moo_output.csv` (the optimisation code is not yet
+  included); step 7 derives Short list 1 (most frequent proteins) and Short list 3
+  (highest mean sensitivity) from them. Short list 2 was chosen by biological relevance.
+  The 51 interim samples were also used when comparing candidate short lists.
 - **Validation.** Models are fitted once on all Discovery samples; the coefficients are
   frozen and applied unchanged to Cambridge.
 - **Discovery performance** for the multi-protein models (Tables 3-4, Figs 4-5) is
