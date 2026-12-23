@@ -71,8 +71,8 @@ Shared code is in [`R/`](R):
   least 48 of 50 CPOP fits) the seeds of the original fits were not recorded; with seeds
   101-150 all 20 of its pairs are selected (`output/selection/summary.txt`). The
   four-protein short lists come from multi-objective optimisation (MOO) on cohorts 1 and 2.
-  The panels it returned are in `moo/moo_output.csv` (the optimisation code is not yet
-  included); step 7 derives Short list 1 (most frequent proteins) and Short list 3
+  The optimisation code and the panels it returned are in [`moo/`](moo) (see
+  [`moo/README.md`](moo/README.md)); step 7 derives Short list 1 (most frequent proteins) and Short list 3
   (highest mean sensitivity) from them. Short list 2 was chosen by biological relevance.
   The 51 interim samples were also used when comparing candidate short lists.
 - **Validation.** Models are fitted once on all Discovery samples; the coefficients are
@@ -99,6 +99,8 @@ Run with R 4.5.0. Packages (version used):
   SingleCellExperiment 1.32.0
 - GitHub, step 6 only: CPOP 0.1.0
   (`remotes::install_github("SydneyBioX/CPOP@46232a31344ae38495ee035967fc53d81405b10b")`)
+- The MOO code in `moo/code/` (not run by `run_all.R`) uses Python 3 with numpy, pandas,
+  scikit-learn and scanpy.
 
 Figures use the Arial font. Each run writes `sessionInfo()` and the git commit to
 `output/tables/session_info.txt` and `output/sap_validation/session_info.txt`.
