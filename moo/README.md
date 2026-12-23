@@ -19,6 +19,12 @@ then tested on the remaining 40% (`auc_valid`, `sens_valid`). These metrics are 
 objectives of the search. Only Discovery data are used; no Cambridge samples enter the
 optimisation.
 
+`step.R` starts from a `SingleCellExperiment` object `sce` of the Discovery data. In the
+author's other scripts of the same period, `sce` holds the ANML-normalised values (RFU,
+log-transformed in the model) from the Discovery workbook, with pre-eclampsia cases
+excluded and the label in `Case_CONTROL_using` (1 = FGR); those scripts also drop samples
+141_A, 72_A and 158_A from cohort 1, which `step.R` itself does not do.
+
 The code is provided as run, to document the procedure. It cannot be rerun to reproduce
 the panels exactly: the random number generators were not seeded, the search space (the
 JSON list of candidate SeqIds read by `main.py`) was not kept, and `step.R` is the scoring
