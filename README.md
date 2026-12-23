@@ -60,21 +60,24 @@ Shared code is in [`R/`](R):
 
 ## Methods in brief
 
-- **Model selection.** The long lists were selected by CPOP on all pairwise log-ratios of
-  200 candidate proteins, trained on cohorts 1 and 2. The candidates came from a
-  differential-abundance pre-screen on cohorts 1 and 2 **together with the 51 samples of
-  the Cambridge 20% interim release** (17 FGR, 34 controls). These 51 samples are therefore
-  not independent of the long lists; every model is also validated on the other 205
-  Cambridge samples, which were not used at any stage of model development
-  (`output/sap_validation/metrics.csv`, `cambridge_set = "excl20"`). Step 6 reproduces
-  Long list 1 exactly (35 pairs, same coefficients). For Long list 2 (pairs selected in at
-  least 48 of 50 CPOP fits) the seeds of the original fits were not recorded; with seeds
-  101-150 all 20 of its pairs are selected (`output/selection/summary.txt`). The
-  four-protein short lists come from multi-objective optimisation (MOO) on cohorts 1 and 2.
-  The optimisation code and the panels it returned are in [`moo/`](moo) (see
-  [`moo/README.md`](moo/README.md)); step 7 derives Short list 1 (most frequent proteins) and Short list 3
-  (highest mean sensitivity) from them. Short list 2 was chosen by biological relevance.
-  The 51 interim samples were also used when comparing candidate short lists.
+- **Long lists (CPOP).** CPOP on all pairwise log-ratios of 200 candidate proteins,
+  trained on cohorts 1 and 2. The candidates came from a differential-abundance pre-screen
+  (step 6). Step 6 reproduces Long list 1 exactly (35 pairs, same coefficients). Long list
+  2 is the pairs selected in at least 48 of 50 CPOP fits; the seeds of the original fits
+  were not recorded, and with seeds 101-150 all 20 of its pairs are selected
+  (`output/selection/summary.txt`).
+- **Short lists (MOO).** A multi-objective evolutionary search over four-protein panels,
+  scored on cohorts 1 and 2 only (code and output in [`moo/`](moo); see
+  [`moo/README.md`](moo/README.md)). Step 7 derives Short list 1 (the most frequent
+  proteins among the returned panels) and Short list 3 (the highest mean sensitivity) from
+  the output. Short list 2 was chosen by biological relevance. The search was not seeded
+  and cannot be rerun to give identical panels; the panels are fixed inputs to every
+  analysis.
+- **Use of the Cambridge cohort.** The 51 samples of the Cambridge 20% interim release
+  (17 FGR, 34 controls) were part of the CPOP pre-screen and were used when comparing
+  candidate short lists. The other 205 Cambridge samples (63 FGR) were not used at any
+  stage of model development; every model is validated on all 256 samples and on these
+  205 separately (`output/sap_validation/metrics.csv`, `cambridge_set = "excl20"`).
 - **Validation.** Models are fitted once on all Discovery samples; the coefficients are
   frozen and applied unchanged to Cambridge.
 - **Discovery performance** for the multi-protein models (Tables 3-4, Figs 4-5) is
@@ -83,7 +86,7 @@ Shared code is in [`R/`](R):
 - **Operating points.** Sensitivity at 90% or 80% specificity is the highest sensitivity
   among thresholds with at least that specificity, determined within each cohort. PPV and
   NPV are calculated at 3% prevalence. AUC 95% CIs by DeLong; AUCs are compared with
-  DeLong's test, Holm-adjusted within each comparison family.
+  DeLong's test, Holm-adjusted within each comparison family. All tests are two-sided.
 - **Differential abundance** (Fig. 1): limma-trend on log2 RFU, FGR vs control adjusted for
   cohort, Benjamini-Hochberg FDR; pathway enrichment by preranked GSEA (fgsea) on Reactome.
 
