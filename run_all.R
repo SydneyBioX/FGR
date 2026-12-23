@@ -1,5 +1,6 @@
 # Reproduce every table, figure and statistical test in the manuscript from the raw data.
-#   Rscript run_all.R
+#   Rscript run_all.R               # steps 1-5
+#   Rscript run_all.R --selection   # also step 6: rerun the long-list selection (needs CPOP)
 # Run from the repository root, with the input files listed in data/manifest.csv in data/
 # (see data/README.md).
 #
@@ -9,13 +10,14 @@
 #    analysis/03_sap_validation.R SAP validation   -> output/sap_validation/metrics.csv
 #    analysis/04_paper_figures.R  Figs 1-5, Extended Data Figs 1-5, DeLong tests -> output/figures/
 #    analysis/05_tables_xlsx.R    Tables 1-4 as a formatted workbook -> output/tables/Tables_1-4.xlsx
+#    analysis/06_panel_selection.R long-list selection, compared with R/panels.R (optional)
 # 4. if output/ already held results, compare the new tables with them
 # Each step runs in a fresh R session.
 
 run <- function(script, label, args = character(0)) {
   message("== ", label, " (", script, ")")
   t0 <- Sys.time()
-  status <- system2("Rscript", c(script, args), stdout = FALSE, stderr = FALSE)
+  status <- system2(file.path(R.home("bin"), "Rscript"), c(script, args), stdout = FALSE, stderr = FALSE)
   if (status != 0) stop(script, " failed (exit ", status, "); run it directly to see the error.")
   message("   done in ", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), " min")
 }
@@ -48,6 +50,8 @@ run("analysis/02_paper_tables.R",   "Tables 1-4")
 run("analysis/03_sap_validation.R", "SAP frozen-model validation")
 run("analysis/04_paper_figures.R",  "figures and DeLong tests", fig_args)
 run("analysis/05_tables_xlsx.R",    "Tables 1-4 workbook")
+if ("--selection" %in% commandArgs(trailingOnly = TRUE))
+  run("analysis/06_panel_selection.R", "long-list selection (compared with R/panels.R)")
 
 # ---- 4. compare with previous results ----
 compare <- function(path, tol = 1e-6) {

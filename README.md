@@ -9,9 +9,9 @@ from the Pregnancy Outcome Prediction study (Validation, cohort 3). Fetal growth
 restriction (FGR) is defined as birthweight below the 3rd centile.
 
 This repository reproduces every table, figure and statistical test in the manuscript from
-the raw SomaScan exports. The models in Tables 3-4 and Figs 4-5 were selected on the
-Discovery cohorts beforehand (CPOP and multi-objective optimisation, see Methods) and are
-included here as frozen definitions in [`R/panels.R`](R/panels.R).
+the raw SomaScan exports. The models in Tables 3-4 and Figs 4-5 were selected beforehand
+(CPOP and multi-objective optimisation, see Methods) and are included as frozen definitions
+in [`R/panels.R`](R/panels.R); step 6 reruns the selection of the two long lists.
 
 ## Data
 
@@ -28,9 +28,10 @@ From the repository root, with the input files in `data/`:
 Rscript run_all.R
 ```
 
-This checks the inputs, runs the five analysis steps in fresh R sessions and writes
-everything to `output/` (git-ignored). It takes about 3 minutes. Steps can also be run
-on their own, in order:
+This checks the inputs, runs steps 1-5 in fresh R sessions and writes everything to
+`output/` (git-ignored). It takes about 3 minutes. `Rscript run_all.R --selection` also
+runs step 6 (about 10 more minutes; needs the CPOP package). Steps can also be run on
+their own, after step 1:
 
 | Step | Script | Produces |
 |---|---|---|
@@ -39,6 +40,7 @@ on their own, in order:
 | 3 | [`analysis/03_sap_validation.R`](analysis/03_sap_validation.R) | Validation of the pre-specified models in Cambridge, with sensitivity analyses (`output/sap_validation/metrics.csv`) |
 | 4 | [`analysis/04_paper_figures.R`](analysis/04_paper_figures.R) | Figs 1-5, Extended Data Figs 1-5 and the DeLong tests (`output/figures/`, with the plotted values in `output/figures/source_data/`) |
 | 5 | [`analysis/05_tables_xlsx.R`](analysis/05_tables_xlsx.R) | Tables 1-4 as a formatted workbook (`output/tables/Tables_1-4.xlsx`) |
+| 6 | [`analysis/06_panel_selection.R`](analysis/06_panel_selection.R) | Reruns the selection of Long lists 1 and 2 and compares it with `R/panels.R` (`output/selection/`) |
 
 `Rscript analysis/04_paper_figures.R fig1 fig3` draws selected figures only.
 
@@ -56,6 +58,19 @@ Shared code is in [`R/`](R):
 
 ## Methods in brief
 
+- **Model selection.** The long lists were selected by CPOP on all pairwise log-ratios of
+  200 candidate proteins, trained on cohorts 1 and 2. The candidates came from a
+  differential-abundance pre-screen on cohorts 1 and 2 **together with the 51 samples of
+  the Cambridge 20% interim release** (17 FGR, 34 controls). These 51 samples are therefore
+  not independent of the long lists; every model is also validated on the other 205
+  Cambridge samples, which were not used at any stage of model development
+  (`output/sap_validation/metrics.csv`, `cambridge_set = "excl20"`). Step 6 reproduces
+  Long list 1 exactly (35 pairs, same coefficients). For Long list 2 (pairs selected in at
+  least 48 of 50 CPOP fits) the seeds of the original fits were not recorded; with seeds
+  101-150 all 20 of its pairs are selected (`output/selection/summary.txt`). The
+  four-protein short lists were selected by multi-objective optimisation on cohorts 1
+  and 2 (not included here); the 51 interim samples were also used when comparing
+  candidate short lists.
 - **Validation.** Models are fitted once on all Discovery samples; the coefficients are
   frozen and applied unchanged to Cambridge.
 - **Discovery performance** for the multi-protein models (Tables 3-4, Figs 4-5) is
@@ -78,6 +93,8 @@ Run with R 4.5.0. Packages (version used):
   readxl 1.4.5, scales 1.4.0, SomaDataIO 6.5.0, stringr 1.6.0, tibble 3.3.1, tidyr 1.3.2
 - Bioconductor: fgsea 1.36.2, limma 3.66.0, scater 1.38.0, scuttle 1.20.0,
   SingleCellExperiment 1.32.0
+- GitHub, step 6 only: CPOP 0.1.0
+  (`remotes::install_github("SydneyBioX/CPOP@46232a31344ae38495ee035967fc53d81405b10b")`)
 
 Figures use the Arial font. Each run writes `sessionInfo()` and the git commit to
 `output/tables/session_info.txt` and `output/sap_validation/session_info.txt`.

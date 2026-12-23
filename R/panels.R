@@ -1,8 +1,10 @@
 # Models evaluated in the paper (Tables 3-4, Figs 4-5), frozen as SomaScan SeqIds.
-# They were selected on the Discovery cohorts before validation and pre-specified in the
-# statistical analysis plan (11 Sep 2025): the long lists by CPOP (Cross-Platform Omics
-# Prediction) feature selection, the short lists by multi-objective optimisation (MOO);
-# see the paper's Methods. Where a protein has several aptamers, the first SeqId in the
+# They were selected before validation and pre-specified in the statistical analysis plan
+# (11 Sep 2025): the long lists by CPOP (Cross-Platform Omics Prediction) feature selection
+# (analysis/06_panel_selection.R), the short lists by multi-objective optimisation (MOO);
+# see the paper's Methods. Besides Discovery cohorts 1 and 2, the 51 samples of the
+# Cambridge 20% interim release were used in the CPOP pre-screen and when comparing
+# candidate short lists. Where a protein has several aptamers, the first SeqId in the
 # lookup table is used (e.g. IL-22BP = 5087-5).
 
 # Short lists (four proteins)
